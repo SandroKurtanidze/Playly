@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme (default tokens) */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-2: #eef1f5;
+  --line: #dde3ea;
+  --fg: #0e141b;
+  --muted: #5b6675;
+  --accent: #a3e635;
+  --accent-strong: #84cc16;
+  --accent-ink: #0e141b;
+  --accent-text: #3f6212;
+  --cyan: #38bdf8;
+  --cyan-text: #0369a1;
+  --cyan-soft: rgb(56 189 248 / 0.14);
+  --danger: #dc2626;
+  color-scheme: light;
+}
+
+/* Dark theme */
+.dark {
+  --bg: #0e141b;
+  --surface: #161f2a;
+  --surface-2: #1c2734;
+  --line: #263444;
+  --fg: #f5f7fa;
+  --muted: #93a1b2;
+  --accent-text: #a3e635;
+  --cyan-text: #38bdf8;
+  --cyan-soft: rgb(56 189 248 / 0.12);
+  --danger: #f87171;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-cyan: var(--cyan);
+  --color-cyan-text: var(--cyan-text);
+  --color-cyan-soft: var(--cyan-soft);
+  --color-danger: var(--danger);
+  --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", ui-sans-serif, system-ui, -apple-system,
+    "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Horizontal chip rows scroll without a visible scrollbar on mobile. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes panel-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-sheet {
+  animation: sheet-in 180ms ease-out;
+}
+@media (min-width: 640px) {
+  .animate-sheet {
+    animation-name: panel-in;
+  }
+}
+.animate-fade {
+  animation: fade-in 150ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet,
+  .animate-fade {
+    animation: none;
+  }
+}
